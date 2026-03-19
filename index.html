@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>りんご収穫ゲーム</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background: #e8f5e9;
+    }
+    #game {
+      position: relative;
+      width: 300px;
+      height: 400px;
+      margin: 20px auto;
+      background: #a5d6a7;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .apple {
+      position: absolute;
+      font-size: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍎 りんご収穫ゲーム</h1>
+  <p>スコア: <span id="score">0</span></p>
+  <div id="game"></div>
+  <p>りんごをクリックして収穫しよう！</p>
+
+  <script>
+    const game = document.getElementById("game");
+    const scoreDisplay = document.getElementById("score");
+    let score = 0;
+
+    function createApple() {
+      const apple = document.createElement("div");
+      apple.textContent = "🍎";
+      apple.classList.add("apple");
+      apple.style.left = Math.random() * 260 + "px";
+      apple.style.top = "0px";
+
+      let fall = 0;
+      const fallInterval = setInterval(() => {
+        fall += 3;
+        apple.style.top = fall + "px";
+
+        if (fall > 400) {
+          clearInterval(fallInterval);
+          apple.remove();
+        }
+      }, 30);
+
+      apple.onclick = () => {
+        score++;
+        scoreDisplay.textContent = score;
+        apple.remove();
+        clearInterval(fallInterval);
+      };
+
+      game.appendChild(apple);
+    }
+
+    setInterval(createApple, 1500);
+  </script>
+</body>
+</html>
